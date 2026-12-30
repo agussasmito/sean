@@ -12,13 +12,13 @@
 }
 
 :root {
-    --bg-primary: #fffbf0;
-    --bg-hero: linear-gradient(135deg, #667eea 0%, #764ba2 30%, #f093fb 60%, #f5576c 100%);
-    --text-dark: #2d1b69;
+    --bg-primary: #f0f7ff;
+    --bg-hero: linear-gradient(135deg, #1d4ed8 0%, #2563eb 32%, #0ea5e9 68%, #38bdf8 100%);
+    --text-dark: #172554;
     --text-light: #fff;
-    --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.08);
-    --shadow-card: 0 12px 40px rgba(0, 0, 0, 0.12);
-    --shadow-card-hover: 0 20px 60px rgba(0, 0, 0, 0.18);
+    --shadow-soft: 0 8px 32px rgba(15, 23, 42, 0.08);
+    --shadow-card: 0 12px 40px rgba(30, 64, 175, 0.12);
+    --shadow-card-hover: 0 20px 60px rgba(30, 64, 175, 0.18);
     --radius-lg: 28px;
     --radius-xl: 36px;
     --transition-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -247,7 +247,7 @@ body {
     font-family: 'Baloo 2', sans-serif;
     font-size: clamp(1.8rem, 4vw, 2.8rem);
     font-weight: 800;
-    background: linear-gradient(135deg, #667eea, #f5576c, #f59e0b);
+    background: linear-gradient(135deg, #1d4ed8, #0284c7, #06b6d4);
     background-size: 200% 200%;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -454,7 +454,7 @@ body {
 
 .card-desc {
     font-size: 0.95rem;
-    color: #666;
+    color: #475569;
     line-height: 1.6;
     margin-bottom: 1rem;
     font-weight: 400;
@@ -511,7 +511,7 @@ body {
 /* --- Footer --- */
 .footer {
     position: relative;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 50%, #0ea5e9 100%);
     padding: 0 2rem 2.5rem;
     text-align: center;
     color: white;

@@ -71,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const rect = element.getBoundingClientRect();
         const centerX = rect.left + rect.width / 2;
         const centerY = rect.top + rect.height / 2;
-        const confettiEmojis = ['🎉', '🎊', '⭐', '✨', '💖', '🌟', '🎈', '🎀'];
+        const confettiEmojis = ['🎉', '🎊', '⭐', '✨', '💙', '🌟', '🎈', '🚀'];
 
         for (let i = 0; i < 10; i++) {
             const confetti = document.createElement('span');
