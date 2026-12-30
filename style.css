@@ -13,7 +13,7 @@
 
 :root {
     --bg-primary: #f0f7ff;
-    --bg-hero: linear-gradient(135deg, #1d4ed8 0%, #2563eb 32%, #0ea5e9 68%, #38bdf8 100%);
+    --bg-hero: linear-gradient(125deg, #0f2c7c 0%, #1d4ed8 25%, #0284c7 52%, #06b6d4 78%, #22d3ee 100%);
     --text-dark: #172554;
     --text-light: #fff;
     --shadow-soft: 0 8px 32px rgba(15, 23, 42, 0.08);
@@ -83,29 +83,97 @@ body {
     align-items: center;
     justify-content: center;
     background: var(--bg-hero);
-    background-size: 200% 200%;
-    animation: gradientShift 8s ease infinite;
+    background-size: 320% 320%;
+    animation: gradientShift 7s ease-in-out infinite;
     overflow: hidden;
     z-index: 1;
 }
 
 @keyframes gradientShift {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
+    0% { background-position: 0% 50%; }
+    35% { background-position: 100% 25%; }
+    70% { background-position: 60% 100%; }
+    100% { background-position: 0% 50%; }
+}
+
+.hero::before,
+.hero::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
 }
 
 .hero::before {
-    content: '';
+    width: 65vmax;
+    height: 65vmax;
+    top: -20%;
+    left: -15%;
+    background: radial-gradient(circle, rgba(34, 211, 238, 0.38) 0%, rgba(56, 189, 248, 0.14) 40%, transparent 70%);
+    animation: auroraDriftOne 11s ease-in-out infinite alternate;
+}
+
+.hero::after {
+    width: 55vmax;
+    height: 55vmax;
+    bottom: -20%;
+    right: -12%;
+    background: radial-gradient(circle, rgba(125, 211, 252, 0.32) 0%, rgba(59, 130, 246, 0.18) 45%, transparent 72%);
+    animation: auroraDriftTwo 13s ease-in-out infinite alternate;
+}
+
+@keyframes auroraDriftOne {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(18vw, 14vh) scale(1.18); }
+}
+
+@keyframes auroraDriftTwo {
+    0% { transform: translate(0, 0) scale(1.05); }
+    100% { transform: translate(-16vw, -12vh) scale(0.92); }
+}
+
+/* Rising bubbles inside hero */
+.hero-bubbles {
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background:
-        radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.15) 0%, transparent 50%),
-        radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 40%),
-        radial-gradient(circle at 50% 80%, rgba(255, 255, 255, 0.08) 0%, transparent 50%);
+    inset: 0;
+    overflow: hidden;
     pointer-events: none;
+    z-index: 1;
+}
+
+.bubble {
+    position: absolute;
+    bottom: -140px;
+    left: var(--x);
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.45) 0%, rgba(186, 230, 253, 0.18) 45%, rgba(255, 255, 255, 0.04) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.25);
+    animation: bubbleRise var(--duration) var(--delay) infinite linear;
+    opacity: 0;
+}
+
+@keyframes bubbleRise {
+    0% {
+        transform: translateY(0) translateX(0) scale(0.75);
+        opacity: 0;
+    }
+    12% {
+        opacity: 0.7;
+    }
+    50% {
+        transform: translateY(-55vh) translateX(22px) scale(1);
+    }
+    88% {
+        opacity: 0.55;
+    }
+    100% {
+        transform: translateY(-115vh) translateX(-18px) scale(1.1);
+        opacity: 0;
+    }
 }
 
 .hero-content {
@@ -220,13 +288,30 @@ body {
     bottom: -2px;
     left: 0;
     width: 100%;
+    height: 88px;
     z-index: 3;
     line-height: 0;
+    overflow: hidden;
 }
 
 .hero-wave svg {
+    position: absolute;
+    bottom: 0;
+    left: 0;
     width: 100%;
     height: 80px;
+}
+
+.hero-wave .wave-back {
+    width: 116%;
+    left: -8%;
+    height: 88px;
+    animation: waveSway 6s ease-in-out infinite alternate;
+}
+
+@keyframes waveSway {
+    0% { transform: translateX(-3%) translateY(2px); }
+    100% { transform: translateX(3%) translateY(-4px); }
 }
 
 /* --- Games Section --- */
@@ -247,12 +332,12 @@ body {
     font-family: 'Baloo 2', sans-serif;
     font-size: clamp(1.8rem, 4vw, 2.8rem);
     font-weight: 800;
-    background: linear-gradient(135deg, #1d4ed8, #0284c7, #06b6d4);
-    background-size: 200% 200%;
+    background: linear-gradient(125deg, #0f2c7c, #2563eb, #06b6d4, #1d4ed8);
+    background-size: 300% 300%;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    animation: gradientShift 4s ease infinite;
+    animation: gradientShift 5s ease-in-out infinite;
 }
 
 .games-grid {
@@ -511,7 +596,9 @@ body {
 /* --- Footer --- */
 .footer {
     position: relative;
-    background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 50%, #0ea5e9 100%);
+    background: linear-gradient(125deg, #0f2c7c 0%, #1d4ed8 32%, #0284c7 68%, #06b6d4 100%);
+    background-size: 300% 300%;
+    animation: gradientShift 8s ease-in-out infinite;
     padding: 0 2rem 2.5rem;
     text-align: center;
     color: white;
@@ -627,8 +714,14 @@ body {
         transition-duration: 0.01ms !important;
     }
 
-    .hero {
+    .hero,
+    .footer,
+    .section-title {
         background-size: 100% 100%;
+    }
+
+    .hero-bubbles {
+        display: none;
     }
 }
 

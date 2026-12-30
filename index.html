@@ -29,6 +29,18 @@
 
     <!-- Header -->
     <header class="hero" id="hero">
+        <div class="hero-bubbles" aria-hidden="true">
+            <span class="bubble" style="--size: 60px; --x: 8%; --duration: 9s; --delay: 0s;"></span>
+            <span class="bubble" style="--size: 30px; --x: 18%; --duration: 7s; --delay: 1.5s;"></span>
+            <span class="bubble" style="--size: 85px; --x: 30%; --duration: 12s; --delay: 0.5s;"></span>
+            <span class="bubble" style="--size: 40px; --x: 42%; --duration: 8s; --delay: 3s;"></span>
+            <span class="bubble" style="--size: 110px; --x: 56%; --duration: 14s; --delay: 1s;"></span>
+            <span class="bubble" style="--size: 35px; --x: 68%; --duration: 7.5s; --delay: 2.5s;"></span>
+            <span class="bubble" style="--size: 72px; --x: 78%; --duration: 11s; --delay: 0.2s;"></span>
+            <span class="bubble" style="--size: 48px; --x: 88%; --duration: 9.5s; --delay: 4s;"></span>
+            <span class="bubble" style="--size: 26px; --x: 94%; --duration: 6.5s; --delay: 1.8s;"></span>
+            <span class="bubble" style="--size: 54px; --x: 24%; --duration: 10s; --delay: 5s;"></span>
+        </div>
         <div class="hero-content">
             <div class="hero-mascot" id="hero-mascot">🧒</div>
             <h1 class="hero-title">
@@ -45,7 +57,10 @@
             </div>
         </div>
         <div class="hero-wave">
-            <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+            <svg class="wave-back" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0,70 C240,20 480,110 720,60 C960,10 1200,100 1440,55 L1440,120 L0,120 Z" fill="rgba(240, 247, 255, 0.35)"/>
+            </svg>
+            <svg class="wave-front" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
                 <path d="M0,60 C360,120 720,0 1080,60 C1260,90 1380,70 1440,80 L1440,120 L0,120 Z" fill="#f0f7ff"/>
             </svg>
         </div>
